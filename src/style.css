@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-fylo-cyan: #65e2d9;
+  --color-fylo-blue: #339ecc;
+  --color-fylo-intro: #1c2431;
+  --color-fylo-main: #181f2a;
+  --color-fylo-card: #202a3c;
+  --color-fylo-footer: #0b1523;
+  --color-fylo-light: #fbfdff;
+
+  --font-body: "Open Sans", sans-serif;
+  --font-heading: "Raleway", sans-serif;
+
+  --shadow-panel: 0 1.25rem 1.8rem rgb(0 0 0 / 0.12);
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto max-w-[1240px] px-4 md:px-8 lg:px-12;
+  }
+
+  .nav-link {
+    @apply transition-colors hover:text-fylo-cyan hover:underline hover:underline-offset-4;
+  }
+
+  .primary-button {
+    @apply inline-block rounded-full bg-gradient-to-r from-fylo-cyan to-fylo-blue px-10 py-4 font-bold text-white transition-opacity hover:opacity-80;
+  }
+
+  .footer-contact {
+    @apply flex items-start gap-4;
+  }
+
+  .footer-links {
+    @apply flex flex-col gap-4;
+  }
+
+  .footer-links a {
+    @apply transition-colors hover:font-bold hover:text-fylo-cyan;
+  }
+
+  .social-link {
+    @apply flex h-8 w-8 items-center justify-center rounded-full border border-current p-2 transition-colors hover:border-fylo-cyan hover:text-fylo-cyan;
+  }
+
+  .social-link img {
+    @apply h-full w-full object-contain dark:invert;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-fylo-cyan focus:px-4 focus:py-2 focus:text-slate-950 focus:outline-none;
+  }
+}
